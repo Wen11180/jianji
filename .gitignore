@@ -1,0 +1,17 @@
+node_modules/
+/out/
+/dist/
+/release/
+/test-results/
+/output/
+playwright-report/
+fixtures/*.mp4
+fixtures/*.wav
+*.log
+.env
+settings.json
+.agents/
+.claude/
+.codex/
+.superpowers/
+*.tsbuildinfo

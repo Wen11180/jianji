@@ -1,0 +1,25 @@
+appId: com.local.auto-video-editor
+productName: 自动剪辑工具
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: resources
+    to: resources
+    filter:
+      - '**/*'
+  - from: node_modules/ffmpeg-static/ffmpeg.exe
+    to: resources/ffmpeg/ffmpeg.exe
+  - from: node_modules/ffprobe-static/bin/win32/x64/ffprobe.exe
+    to: resources/ffmpeg/ffprobe.exe
+  - from: backend/asr/transcribe_faster_whisper.py
+    to: resources/asr/transcribe_faster_whisper.py
+win:
+  target:
+    - nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true

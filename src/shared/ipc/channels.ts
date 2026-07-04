@@ -1,0 +1,23 @@
+export const IPC_CHANNELS = {
+  APP_INFO: 'app:info',
+  FILE_OPEN_MEDIA: 'file:open-media',
+  FILE_OPEN_PROJECT: 'file:open-project',
+  FILE_SAVE_PROJECT: 'file:save-project',
+  FILE_CHOOSE_EXPORT: 'file:choose-export',
+  FILE_IMPORT_SRT: 'file:import-srt',
+  FILE_EXPORT_SRT: 'file:export-srt',
+  FILE_DOWNLOAD_CLIP: 'file:download-clip',
+  MEDIA_PROBE: 'media:probe',
+  MEDIA_NORMALIZE: 'media:normalize',
+  MEDIA_DETECT_SILENCE: 'media:detect-silence',
+  MEDIA_ANALYZE_AUDIO: 'media:analyze-audio',
+  MEDIA_DETECT_SCENES: 'media:detect-scenes',
+  MEDIA_EXTRACT_THUMBNAIL: 'media:extract-thumbnail',
+  MEDIA_EXPORT: 'media:export',
+  MEDIA_RENDER_CLIP: 'media:render-clip',
+  MEDIA_VERIFY_CLIP: 'media:verify-clip',
+  SUBTITLE_TRANSCRIBE: 'subtitle:transcribe',
+  WHISPER_STATUS: 'whisper:status',
+  TASK_CANCEL: 'task:cancel',
+  MENU_ACTION: 'menu:action'
+} as const

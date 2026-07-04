@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ui-canvas: #090b0f;
+  --ui-rail: #0e1218;
+  --ui-panel: #121720;
+  --ui-control: #171c24;
+  --ui-hover: #1d2430;
+  --ui-border-subtle: #242933;
+  --ui-border-control: #2d3440;
+  --ui-border-strong: #3a4352;
+  --ui-text-primary: #f3f4f6;
+  --ui-text-secondary: #c7ced8;
+  --ui-text-muted: #8993a3;
+  --ui-text-disabled: #667085;
+  --ui-accent: #22d3ee;
+  --ui-accent-soft: #15303a;
+  --ui-on-accent: #071015;
+  --ui-success: #4ade80;
+  --ui-warning: #fbbf24;
+  --ui-danger: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1100px;
+  min-height: 720px;
+  overflow: hidden;
+  font-family:
+    Inter,
+    "Microsoft YaHei",
+    "Segoe UI",
+    Arial,
+    sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-drag-region {
+  -webkit-app-region: drag;
+  app-region: drag;
+}
+
+.app-no-drag {
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid #67e8f9;
+  outline-offset: 2px;
+}
+
+/* 自定义滚动条样式 */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--ui-rail);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--ui-border-strong);
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-text-muted);
+}
+
+/* 全局滚动条细化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ui-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ui-border-control);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ui-border-strong);
+}
+
+/* 视频播放器容器 */
+.video-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.video-stage-player {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
