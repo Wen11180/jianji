@@ -68,12 +68,29 @@ export async function buildReleaseReport(options: ReleaseReportOptions = {}): Pr
     },
     releaseBlockers,
     asrReleaseStrategy,
-    knownBlockers: [
-      'windows-code-signing',
-      'final-app-icon',
-      'asr-model-delivery-strategy'
-    ]
+    knownBlockers: buildKnownBlockers(releaseBlockers, asrReleaseStrategy)
   }
+}
+
+function buildKnownBlockers(
+  releaseBlockers: ReleaseBlockerResult,
+  asrReleaseStrategy: AsrReleaseStrategy
+): string[] {
+  const blockers: string[] = []
+
+  if (releaseBlockers.blockers.some((blocker) => blocker.id.endsWith('-signing'))) {
+    blockers.push('windows-code-signing')
+  }
+
+  if (releaseBlockers.blockers.some((blocker) => blocker.id === 'electron-builder-icon-config' || blocker.id === 'icon-file-exists')) {
+    blockers.push('final-app-icon')
+  }
+
+  if (asrReleaseStrategy.releaseDecision === 'blocked') {
+    blockers.push('asr-model-delivery-strategy')
+  }
+
+  return blockers
 }
 
 async function optionalFileInfo(path: string): Promise<{ exists: boolean; size?: number; modifiedAt?: string }> {

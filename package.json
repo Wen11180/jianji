@@ -25,6 +25,7 @@
     "release:blockers": "tsx --tsconfig tsconfig.node.json scripts/release-blockers.ts",
     "release:asr-strategy": "tsx --tsconfig tsconfig.node.json scripts/asr-release-strategy.ts",
     "release:report": "tsx --tsconfig tsconfig.node.json scripts/release-report.ts",
+    "assets:icon": "tsx --tsconfig tsconfig.node.json scripts/generate-app-icon.ts",
     "bench": "tsx --tsconfig tsconfig.node.json scripts/run-benchmarks.ts",
     "fixtures": "tsx scripts/create-fixtures.ts",
     "dist:win": "npm run build && electron-builder --win"

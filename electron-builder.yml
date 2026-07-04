@@ -17,6 +17,7 @@ extraResources:
   - from: backend/asr/transcribe_faster_whisper.py
     to: resources/asr/transcribe_faster_whisper.py
 win:
+  icon: build/icon.ico
   target:
     - nsis
 nsis:

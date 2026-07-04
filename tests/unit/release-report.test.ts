@@ -46,6 +46,35 @@ describe('release report', () => {
       'asr-model-delivery-strategy'
     ]))
   })
+
+  it('removes the final icon blocker when the configured icon exists', async () => {
+    const workspaceDir = await createTempDir()
+    await writeFile(join(workspaceDir, 'package.json'), JSON.stringify({
+      name: 'auto-video-editor',
+      version: '0.1.0'
+    }))
+    await mkdir(join(workspaceDir, 'build'), { recursive: true })
+    await mkdir(join(workspaceDir, 'release', 'win-unpacked'), { recursive: true })
+    await writeFile(join(workspaceDir, 'electron-builder.yml'), [
+      'appId: com.local.auto-video-editor',
+      'productName: 自动剪辑工具',
+      'win:',
+      '  icon: build/icon.ico',
+      '  target:',
+      '    - nsis'
+    ].join('\n'))
+    await writeFile(join(workspaceDir, 'build', 'icon.ico'), 'icon')
+    await writeFile(join(workspaceDir, 'release', 'win-unpacked', '自动剪辑工具.exe'), 'app')
+    await writeFile(join(workspaceDir, 'release', '自动剪辑工具 Setup 0.1.0.exe'), 'installer')
+
+    const report = await buildReleaseReport({ workspaceDir })
+
+    expect(report.releaseBlockers.checks).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: 'electron-builder-icon-config', status: 'passed' }),
+      expect.objectContaining({ id: 'icon-file-exists', status: 'passed' })
+    ]))
+    expect(report.knownBlockers).not.toContain('final-app-icon')
+  })
 })
 
 async function createTempDir(): Promise<string> {
